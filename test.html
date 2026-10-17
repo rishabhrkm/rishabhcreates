@@ -1,0 +1,2107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rishabh Web Solutions · Custom Websites & Payments</title>
+  <meta name="description" content="Premium custom websites, eCommerce, Razorpay integration, subscription systems and dashboards for growing businesses. Honest, business-focused web development.">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Rishabh Web Solutions · Custom Websites & Payments">
+  <meta property="og:description" content="Premium custom websites, eCommerce, Razorpay integration, subscription systems and dashboards for growing businesses.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rishabhwebsolutions.com">
+  <meta property="og:image" content="https://rishabhwebsolutions.com/og-image.jpg">
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* ---------- RESET & ROOT ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --espresso: #2c1e16;
+      --espresso-light: #3e2c22;
+      --bronze: #b28b5e;
+      --bronze-soft: #c9a77b;
+      --bg: #faf7f2;
+      --white: #ffffff;
+      --border-light: #ece7e0;
+      --border-medium: #ddd6cd;
+      --text-muted: #5f534a;
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.03);
+      --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.05);
+      --radius-card: 16px;
+      --radius-btn: 40px;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --max-width: 1280px;
+      --header-height: 72px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--espresso);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* ---------- UTILITY ---------- */
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section {
+      padding: 80px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      color: var(--espresso);
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .section-header p {
+      max-width: 600px;
+      margin: 0 auto;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 32px;
+      background: var(--espresso);
+      color: var(--white);
+      border-radius: var(--radius-btn);
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 2px solid transparent;
+      transition: background 0.25s, transform 0.2s, border-color 0.25s;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+
+    .btn:hover {
+      background: var(--bronze);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--espresso);
+      border-color: var(--border-medium);
+    }
+
+    .btn-outline:hover {
+      background: var(--espresso);
+      color: var(--white);
+      border-color: var(--espresso);
+    }
+
+    .btn-sm {
+      padding: 10px 22px;
+      font-size: 0.88rem;
+    }
+
+    .btn-bronze {
+      background: var(--bronze);
+    }
+
+    .btn-bronze:hover {
+      background: var(--espresso);
+    }
+
+    .text-bronze {
+      color: var(--bronze);
+    }
+
+    /* Focus states */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid var(--bronze);
+      outline-offset: 3px;
+    }
+
+    /* ---------- HEADER ---------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+      height: var(--header-height);
+      display: flex;
+      align-items: center;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--espresso);
+      letter-spacing: -0.02em;
+    }
+
+    .logo span {
+      color: var(--bronze);
+    }
+
+    .nav-desktop {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-desktop a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--espresso-light);
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-desktop a:hover {
+      color: var(--bronze);
+    }
+
+    .nav-cta {
+      margin-left: 12px;
+    }
+
+    /* Mobile nav */
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      color: var(--espresso);
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: var(--header-height);
+      left: 0;
+      right: 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--border-light);
+      padding: 24px;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: var(--shadow-md);
+      z-index: 999;
+    }
+
+    .mobile-nav.open {
+      display: flex;
+    }
+
+    .mobile-nav a {
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 8px 0;
+      color: var(--espresso-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .mobile-nav a:last-child {
+      border-bottom: none;
+    }
+
+    .mobile-nav .btn {
+      margin-top: 8px;
+      justify-content: center;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      padding: 80px 0 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: var(--espresso);
+      margin-bottom: 20px;
+    }
+
+    .hero-content p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin-bottom: 32px;
+      line-height: 1.7;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .hero-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .hero-trust i {
+      color: var(--bronze);
+      margin-right: 6px;
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-mockup {
+      width: 100%;
+      max-width: 540px;
+      background: var(--white);
+      border-radius: 20px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+      transform: perspective(1200px) rotateY(-3deg) rotateX(1deg);
+      transition: transform 0.4s;
+    }
+
+    .hero-mockup:hover {
+      transform: perspective(1200px) rotateY(0deg) rotateX(0deg);
+    }
+
+    .mockup-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 16px;
+      background: #f4f0eb;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .mockup-bar span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ddd6cd;
+    }
+
+    .mockup-bar span:first-child { background: #e8a09e; }
+    .mockup-bar span:nth-child(2) { background: #e8c78e; }
+    .mockup-bar span:nth-child(3) { background: #a9c7a9; }
+
+    .mockup-body {
+      padding: 24px;
+    }
+
+    .mockup-body .skeleton-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .mockup-body .skeleton {
+      background: #f4f0eb;
+      border-radius: 8px;
+      height: 14px;
+      flex: 1;
+    }
+
+    .mockup-body .skeleton.w60 { flex: 0 0 60%; }
+    .mockup-body .skeleton.w40 { flex: 0 0 40%; }
+    .mockup-body .skeleton.w80 { flex: 0 0 80%; }
+
+    .mockup-card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .mockup-card {
+      background: #faf7f2;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 14px;
+      height: 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mockup-card .bar {
+      background: #e8e2da;
+      border-radius: 4px;
+      height: 8px;
+    }
+
+    .mockup-card .bar.short { width: 60%; }
+
+    /* ---------- SERVICES ---------- */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-card);
+      padding: 32px 28px;
+      transition: box-shadow 0.25s, transform 0.2s, border-color 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--bronze-soft);
+      transform: translateY(-4px);
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      background: #faf3ea;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      color: var(--bronze);
+      font-size: 1.3rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--espresso);
+    }
+
+    .service-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .service-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--bronze);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap 0.2s;
+    }
+
+    .service-link:hover {
+      gap: 10px;
+      color: var(--espresso);
+    }
+
+    /* ---------- BENEFITS ---------- */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .benefit-item {
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-card);
+      padding: 24px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .benefit-item i {
+      color: var(--bronze);
+      font-size: 1.2rem;
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .benefit-item h4 {
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--espresso);
+    }
+
+    .benefit-item p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ---------- PROJECTS ---------- */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 28px;
+    }
+
+    .project-card {
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      transition: box-shadow 0.25s, transform 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+    }
+
+    .project-preview {
+      background: #f4f0eb;
+      border-bottom: 1px solid var(--border-light);
+      padding: 28px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 180px;
+      position: relative;
+    }
+
+    .project-preview .placeholder-ui {
+      width: 100%;
+      max-width: 260px;
+      background: var(--white);
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .placeholder-ui .ui-bar {
+      height: 8px;
+      background: #e8e2da;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .placeholder-ui .ui-bar.short { width: 60%; }
+    .placeholder-ui .ui-bar.tiny { width: 40%; }
+
+    .placeholder-ui .ui-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .placeholder-ui .ui-block {
+      background: #f4f0eb;
+      border-radius: 6px;
+      height: 28px;
+    }
+
+    .project-label {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.3px;
+    }
+
+    .project-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-category {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--bronze);
+      margin-bottom: 6px;
+    }
+
+    .project-body h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--espresso);
+    }
+
+    .project-body p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .project-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .feature-tag {
+      background: #faf3ea;
+      color: var(--espresso-light);
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .project-links .btn-sm {
+      font-size: 0.82rem;
+    }
+
+    /* ---------- WHY WORK WITH ME ---------- */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .why-card {
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-card);
+      padding: 28px 24px;
+      transition: border-color 0.2s;
+    }
+
+    .why-card:hover {
+      border-color: var(--bronze-soft);
+    }
+
+    .why-card i {
+      font-size: 1.4rem;
+      color: var(--bronze);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .why-card h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--espresso);
+    }
+
+    .why-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ---------- PROCESS ---------- */
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 24px;
+      counter-reset: step;
+    }
+
+    .process-step {
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-card);
+      padding: 32px 24px;
+      position: relative;
+    }
+
+    .process-step::before {
+      counter-increment: step;
+      content: counter(step);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: var(--espresso);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 1rem;
+      border-radius: 50%;
+      margin-bottom: 20px;
+    }
+
+    .process-step h4 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--espresso);
+    }
+
+    .process-step p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ---------- PRICING ---------- */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .pricing-card {
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-card);
+      padding: 36px 28px;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, box-shadow 0.25s;
+    }
+
+    .pricing-card:hover {
+      border-color: var(--bronze-soft);
+      box-shadow: var(--shadow-md);
+    }
+
+    .pricing-card.featured {
+      border-color: var(--bronze);
+      position: relative;
+    }
+
+    .pricing-card.featured::before {
+      content: 'Most popular';
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bronze);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      padding: 4px 16px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .pricing-card h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--espresso);
+    }
+
+    .pricing-card .price {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--espresso);
+      margin-bottom: 4px;
+    }
+
+    .pricing-card .price-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .pricing-features {
+      list-style: none;
+      margin-bottom: 28px;
+      flex: 1;
+    }
+
+    .pricing-features li {
+      padding: 8px 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .pricing-features li:last-child {
+      border-bottom: none;
+    }
+
+    .pricing-features i {
+      color: var(--bronze);
+      font-size: 0.8rem;
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .pricing-card .btn {
+      width: 100%;
+      justify-content: center;
+    }
+
+    /* ---------- FAQ ---------- */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 22px 0;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--espresso);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      transition: color 0.2s;
+    }
+
+    .faq-question:hover {
+      color: var(--bronze);
+    }
+
+    .faq-question i {
+      transition: transform 0.25s;
+      font-size: 0.85rem;
+      color: var(--bronze);
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-question i {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.3s;
+      padding: 0 0;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 400px;
+      padding: 0 0 22px 0;
+    }
+
+    .faq-answer p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 700px;
+    }
+
+    /* ---------- ENQUIRY FORM ---------- */
+    .form-section {
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-card);
+      padding: 48px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--espresso);
+    }
+
+    .form-group label .required {
+      color: #c0392b;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 12px 16px;
+      border: 1px solid var(--border-medium);
+      border-radius: 10px;
+      background: var(--bg);
+      font-size: 0.92rem;
+      color: var(--espresso);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--bronze);
+      box-shadow: 0 0 0 3px rgba(178, 139, 94, 0.15);
+      outline: none;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-group .hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .form-status {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .form-status.success {
+      display: block;
+      background: #eaf5ea;
+      color: #2d6a2d;
+      border: 1px solid #b8d8b8;
+    }
+
+    .form-status.error {
+      display: block;
+      background: #fdecea;
+      color: #a12b22;
+      border: 1px solid #f0b8b3;
+    }
+
+    .form-submit {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .form-submit .btn {
+      min-width: 180px;
+      justify-content: center;
+    }
+
+    .form-submit .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* ---------- FINAL CTA ---------- */
+    .final-cta {
+      text-align: center;
+      padding: 80px 0;
+    }
+
+    .final-cta h2 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--espresso);
+    }
+
+    .final-cta p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin: 0 auto 32px;
+      line-height: 1.7;
+    }
+
+    .final-cta .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+    }
+
+    /* ---------- FOOTER ---------- */
+    .site-footer {
+      background: var(--espresso);
+      color: #c9bfb5;
+      padding: 56px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand h4 {
+      color: var(--white);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .footer-brand p {
+      font-size: 0.88rem;
+      max-width: 300px;
+      line-height: 1.7;
+    }
+
+    .footer-col h5 {
+      color: var(--white);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 8px;
+    }
+
+    .footer-col ul li a {
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover {
+      color: var(--bronze-soft);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.82rem;
+    }
+
+    .footer-bottom a {
+      color: #c9bfb5;
+      transition: color 0.2s;
+    }
+
+    .footer-bottom a:hover {
+      color: var(--bronze-soft);
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 1024px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+      }
+
+      .hero-content p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .hero-trust {
+        justify-content: center;
+      }
+
+      .hero-visual {
+        order: -1;
+      }
+
+      .hero-mockup {
+        max-width: 460px;
+        transform: none;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-desktop {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      .section {
+        padding: 60px 0;
+      }
+
+      .section-header {
+        margin-bottom: 36px;
+      }
+
+      .form-section {
+        padding: 28px 20px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .final-cta .btn-group {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .final-cta .btn {
+        width: 100%;
+        max-width: 320px;
+        justify-content: center;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero {
+        padding: 48px 0 32px;
+      }
+
+      .hero-content h1 {
+        font-size: 1.8rem;
+      }
+
+      .hero-content p {
+        font-size: 0.98rem;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-buttons .btn {
+        justify-content: center;
+      }
+
+      .process-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-submit {
+        flex-direction: column;
+      }
+
+      .form-submit .btn {
+        width: 100%;
+        min-width: unset;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="logo">Rishabh Web <span>Solutions</span></a>
+
+      <nav class="nav-desktop">
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#process">Process</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+        <a href="https://wa.me/918004553607?text=I%20want%20to%20build%20my%20website"
+           class="btn btn-sm nav-cta"
+           target="_blank" rel="noopener noreferrer">
+          Discuss Your Project
+        </a>
+      </nav>
+
+      <button class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" id="mobileMenuBtn">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- Mobile nav -->
+    <nav class="mobile-nav" id="mobileNav">
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a href="#process">Process</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+      <a href="https://wa.me/918004553607?text=I%20want%20to%20build%20my%20website"
+         class="btn btn-sm" target="_blank" rel="noopener noreferrer">
+        Discuss Your Project
+      </a>
+    </nav>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero container">
+    <div class="hero-content">
+      <h1>Turn Your Business Idea Into a Website That Sells.</h1>
+      <p>Custom websites, online stores, payment integrations and subscription platforms built around your business goals.</p>
+      <div class="hero-buttons">
+        <a href="https://wa.me/918004553607?text=I%20want%20to%20build%20my%20website"
+           class="btn" target="_blank" rel="noopener noreferrer"
+           data-cta="hero-whatsapp">
+          <i class="fab fa-whatsapp"></i> Discuss Your Project
+        </a>
+        <a href="#projects" class="btn btn-outline" data-cta="hero-work">
+          Explore My Work <i class="fas fa-arrow-down"></i>
+        </a>
+      </div>
+      <div class="hero-trust">
+        <span><i class="fas fa-code"></i> Custom-built, no templates</span>
+        <span><i class="fas fa-mobile-alt"></i> Mobile-first responsive</span>
+        <span><i class="fas fa-lock"></i> Secure payment integration</span>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-mockup" aria-hidden="true">
+        <div class="mockup-bar">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="mockup-body">
+          <div class="skeleton-row">
+            <div class="skeleton w40"></div>
+            <div class="skeleton w60"></div>
+          </div>
+          <div class="skeleton-row">
+            <div class="skeleton w80"></div>
+          </div>
+          <div class="skeleton-row">
+            <div class="skeleton w60"></div>
+            <div class="skeleton w40"></div>
+          </div>
+          <div class="mockup-card-grid">
+            <div class="mockup-card">
+              <div class="bar"></div>
+              <div class="bar short"></div>
+            </div>
+            <div class="mockup-card">
+              <div class="bar"></div>
+              <div class="bar short"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SERVICES ================= -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-header">
+        <h2>Services Built Around Your Business</h2>
+        <p>Each service addresses a specific business need — not just a technical feature. Here's what I can build for you.</p>
+      </div>
+
+      <div class="services-grid">
+        <!-- 1 -->
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-globe"></i></div>
+          <h3>Business Website Development</h3>
+          <p>Turn visitors into enquiries with a professional website that clearly presents your services, builds credibility, and gives customers an easy way to reach you.</p>
+          <a href="https://wa.me/918004553607?text=I%20need%20a%20business%20website"
+             class="service-link" target="_blank" rel="noopener noreferrer"
+             data-cta="service-business">
+            Enquire about business websites <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- 2 -->
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-shopping-cart"></i></div>
+          <h3>eCommerce & Online Ordering</h3>
+          <p>Let customers browse products, place orders, and pay online — without depending on third-party marketplaces. You own the storefront and the customer relationship.</p>
+          <a href="https://wa.me/918004553607?text=I%20need%20an%20eCommerce%20website"
+             class="service-link" target="_blank" rel="noopener noreferrer"
+             data-cta="service-ecommerce">
+            Enquire about eCommerce <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- 3 -->
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-credit-card"></i></div>
+          <h3>Razorpay Payment Integration</h3>
+          <p>Accept payments directly on your website with a secure, tested Razorpay setup — including one-time payments, webhooks, and payment confirmation flows.</p>
+          <a href="https://wa.me/918004553607?text=I%20need%20Razorpay%20integration"
+             class="service-link" target="_blank" rel="noopener noreferrer"
+             data-cta="service-razorpay">
+            Enquire about Razorpay <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- 4 -->
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-sync-alt"></i></div>
+          <h3>Subscription & Recurring Payments</h3>
+          <p>Automate membership billing with subscription plans, recurring charges, and access control — ideal for coaching institutes, communities, and content platforms.</p>
+          <a href="https://wa.me/918004553607?text=I%20need%20a%20subscription%20system"
+             class="service-link" target="_blank" rel="noopener noreferrer"
+             data-cta="service-subscription">
+            Enquire about subscriptions <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- 5 -->
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-user-lock"></i></div>
+          <h3>Authentication & User Dashboards</h3>
+          <p>Give users secure login, registration, and a protected dashboard where they can manage their account, orders, or subscription — without manual admin work.</p>
+          <a href="https://wa.me/918004553607?text=I%20need%20authentication%20and%20a%20dashboard"
+             class="service-link" target="_blank" rel="noopener noreferrer"
+             data-cta="service-auth">
+            Enquire about dashboards <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- 6 -->
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-cogs"></i></div>
+          <h3>Custom Web Applications</h3>
+          <p>Have a workflow that doesn't fit a template? I build custom web applications tailored to your operations — from booking systems to internal tools.</p>
+          <a href="https://wa.me/918004553607?text=I%20need%20a%20custom%20web%20application"
+             class="service-link" target="_blank" rel="noopener noreferrer"
+             data-cta="service-custom">
+            Enquire about custom apps <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- 7 -->
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-bullseye"></i></div>
+          <h3>Landing Pages & Conversion-Focused UI</h3>
+          <p>Send ad traffic to a page designed to convert. Clean layouts, clear messaging, and a single focused action — so your ad spend works harder.</p>
+          <a href="https://wa.me/918004553607?text=I%20need%20a%20conversion-focused%20landing%20page"
+             class="service-link" target="_blank" rel="noopener noreferrer"
+             data-cta="service-landing">
+            Enquire about landing pages <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- 8 -->
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-tools"></i></div>
+          <h3>Website Maintenance & Improvements</h3>
+          <p>Existing site feeling outdated or buggy? I improve performance, fix layout issues, and add new features to your current website — without starting from scratch.</p>
+          <a href="https://wa.me/918004553607?text=I%20need%20website%20maintenance%20or%20improvements"
+             class="service-link" target="_blank" rel="noopener noreferrer"
+             data-cta="service-maintenance">
+            Enquire about improvements <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BENEFITS ================= -->
+  <section class="section" id="benefits" style="background:var(--white);border-top:1px solid var(--border-light);border-bottom:1px solid var(--border-light);">
+    <div class="container">
+      <div class="section-header">
+        <h2>What a Well-Built Website Can Do for You</h2>
+        <p>Practical, business-focused outcomes — not vague promises.</p>
+      </div>
+
+      <div class="benefits-grid">
+        <div class="benefit-item">
+          <i class="fas fa-inbox"></i>
+          <div>
+            <h4>Receive enquiries and orders online</h4>
+            <p>Let customers reach you or place orders at any time — without phone calls or manual coordination.</p>
+          </div>
+        </div>
+
+        <div class="benefit-item">
+          <i class="fas fa-wallet"></i>
+          <div>
+            <h4>Accept online payments</h4>
+            <p>Collect payments securely through your website with integrated gateways like Razorpay.</p>
+          </div>
+        </div>
+
+        <div class="benefit-item">
+          <i class="fas fa-briefcase"></i>
+          <div>
+            <h4>Present products and services professionally</h4>
+            <p>A clean, credible website builds trust before a customer even contacts you.</p>
+          </div>
+        </div>
+
+        <div class="benefit-item">
+          <i class="fas fa-robot"></i>
+          <div>
+            <h4>Automate registration and subscription management</h4>
+            <p>Reduce manual admin work with automated signups, recurring billing, and user dashboards.</p>
+          </div>
+        </div>
+
+        <div class="benefit-item">
+          <i class="fas fa-smile"></i>
+          <div>
+            <h4>Create a more convenient customer experience</h4>
+            <p>Give customers a fast, mobile-friendly way to browse, buy, and get in touch.</p>
+          </div>
+        </div>
+
+        <div class="benefit-item">
+          <i class="fas fa-user-check"></i>
+          <div>
+            <h4>Own and manage your customer relationships</h4>
+            <p>Your website, your data — no dependence on marketplace algorithms or third-party platform rules.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-header">
+        <h2>Featured Projects</h2>
+        <p>A selection of websites and platforms built for real business needs. Conceptual previews are shown where live screenshots are not yet available.</p>
+      </div>
+
+      <div class="projects-grid">
+        <!-- AgriAchiever -->
+        <div class="project-card">
+          <div class="project-preview">
+            <span class="project-label">Concept preview</span>
+            <div class="placeholder-ui">
+              <div class="ui-bar" style="width:80%"></div>
+              <div class="ui-bar short"></div>
+              <div class="ui-grid">
+                <div class="ui-block"></div>
+                <div class="ui-block"></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-category">Educational Platform</div>
+            <h3>AgriAchiever</h3>
+            <p>An educational platform for agricultural competitive exam preparation with authentication and subscription-related functionality. Users can sign up, log in, and access content through a protected dashboard.</p>
+            <div class="project-features">
+              <span class="feature-tag">Authentication</span>
+              <span class="feature-tag">Subscriptions</span>
+              <span class="feature-tag">Dashboard</span>
+            </div>
+            <div class="project-links">
+              <a href="https://wa.me/918004553607?text=I%20want%20to%20discuss%20a%20similar%20project"
+                 class="btn btn-sm btn-outline" target="_blank" rel="noopener noreferrer"
+                 data-cta="project-agri">
+                Discuss a similar project
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Srishti2k26 -->
+        <div class="project-card">
+          <div class="project-preview">
+            <span class="project-label">Concept preview</span>
+            <div class="placeholder-ui">
+              <div class="ui-bar" style="width:60%"></div>
+              <div class="ui-bar" style="width:90%"></div>
+              <div class="ui-grid">
+                <div class="ui-block"></div>
+                <div class="ui-block"></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-category">Event Website</div>
+            <h3>Srishti2k26</h3>
+            <p>Official college event platform with a clean, responsive UI designed to handle large visitor traffic during event registrations and announcements.</p>
+            <div class="project-features">
+              <span class="feature-tag">Responsive UI</span>
+              <span class="feature-tag">High traffic</span>
+              <span class="feature-tag">Event platform</span>
+            </div>
+            <div class="project-links">
+              <a href="https://wa.me/918004553607?text=I%20want%20to%20discuss%20an%20event%20website"
+                 class="btn btn-sm btn-outline" target="_blank" rel="noopener noreferrer"
+                 data-cta="project-srishti">
+                Discuss an event website
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chianuts -->
+        <div class="project-card">
+          <div class="project-preview">
+            <span class="project-label">Concept preview</span>
+            <div class="placeholder-ui">
+              <div class="ui-bar" style="width:70%"></div>
+              <div class="ui-bar short"></div>
+              <div class="ui-grid">
+                <div class="ui-block"></div>
+                <div class="ui-block"></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-category">eCommerce</div>
+            <h3>Chianuts</h3>
+            <p>Premium dry fruits eCommerce project with Razorpay payment integration, modern branding, and a product-focused storefront.</p>
+            <div class="project-features">
+              <span class="feature-tag">Razorpay</span>
+              <span class="feature-tag">eCommerce</span>
+              <span class="feature-tag">Branding</span>
+            </div>
+            <div class="project-links">
+              <a href="https://wa.me/918004553607?text=I%20want%20to%20discuss%20an%20eCommerce%20project"
+                 class="btn btn-sm btn-outline" target="_blank" rel="noopener noreferrer"
+                 data-cta="project-chianuts">
+                Discuss an eCommerce project
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHY WORK WITH ME ================= -->
+  <section class="section" id="why" style="background:var(--white);border-top:1px solid var(--border-light);border-bottom:1px solid var(--border-light);">
+    <div class="container">
+      <div class="section-header">
+        <h2>Why Work With Me</h2>
+        <p>A practical, honest approach — focused on what your business actually needs.</p>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-card">
+          <i class="fas fa-chart-bar"></i>
+          <h4>Business-focused implementation</h4>
+          <p>I focus on functionality that serves a business purpose, not just visual polish. Every feature is built with a reason.</p>
+        </div>
+
+        <div class="why-card">
+          <i class="fas fa-credit-card"></i>
+          <h4>Payment and subscription workflows</h4>
+          <p>From one-time Razorpay payments to recurring billing and webhooks — the payment flow is built and tested end to end.</p>
+        </div>
+
+        <div class="why-card">
+          <i class="fas fa-mobile-alt"></i>
+          <h4>Responsive across devices</h4>
+          <p>Your website will work smoothly on mobile, tablet, and desktop — not just on your developer's screen.</p>
+        </div>
+
+        <div class="why-card">
+          <i class="fas fa-puzzle-piece"></i>
+          <h4>Custom functionality</h4>
+          <p>If your business needs something specific, I build it — rather than forcing your workflow into a rigid template.</p>
+        </div>
+
+        <div class="why-card">
+          <i class="fas fa-comments"></i>
+          <h4>Clear scope and communication</h4>
+          <p>You'll know what's being built, what it costs, and when it will be ready. No vague timelines or hidden extras.</p>
+        </div>
+
+        <div class="why-card">
+          <i class="fas fa-hand-holding-heart"></i>
+          <h4>Practical handover and support</h4>
+          <p>After launch, you get a handover and can request agreed maintenance or improvements — without being locked in.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROCESS ================= -->
+  <section class="section" id="process">
+    <div class="container">
+      <div class="section-header">
+        <h2>A Simple, Clear Development Process</h2>
+        <p>From first conversation to launch — here's what to expect at each step.</p>
+      </div>
+
+      <div class="process-steps">
+        <div class="process-step">
+          <h4>Discuss the idea and requirements</h4>
+          <p>We talk about your business, what you want to achieve, and what functionality you need. You'll get a clear understanding of what's possible.</p>
+        </div>
+
+        <div class="process-step">
+          <h4>Agree on scope, timeline and quotation</h4>
+          <p>You receive a written scope, timeline, and a fixed quotation. No surprises — you'll know exactly what's included before we start.</p>
+        </div>
+
+        <div class="process-step">
+          <h4>Design, develop and test</h4>
+          <p>I build your website, share progress updates, and test every feature — including payment flows and mobile layouts — before launch.</p>
+        </div>
+
+        <div class="process-step">
+          <h4>Launch, hand over and support</h4>
+          <p>Once approved, your website goes live. You receive access and a handover, plus any agreed maintenance or support.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRICING ================= -->
+  <section class="section" id="pricing" style="background:var(--white);border-top:1px solid var(--border-light);border-bottom:1px solid var(--border-light);">
+    <div class="container">
+      <div class="section-header">
+        <h2>Project Options</h2>
+        <p>Every project is scoped individually. Request a quote and I'll give you a clear, fixed price based on your requirements.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Package 1 -->
+        <div class="pricing-card">
+          <h3>Business Website</h3>
+          <div class="price">Request a Quote</div>
+          <div class="price-note">Final quote depends on pages, content, and features.</div>
+          <ul class="pricing-features">
+            <li><i class="fas fa-check"></i> Professional multi-page website</li>
+            <li><i class="fas fa-check"></i> Mobile-responsive design</li>
+            <li><i class="fas fa-check"></i> Contact form / enquiry setup</li>
+            <li><i class="fas fa-check"></i> Basic SEO structure</li>
+            <li><i class="fas fa-check"></i> Handover and documentation</li>
+          </ul>
+          <a href="https://wa.me/918004553607?text=I%20want%20a%20quote%20for%20a%20business%20website"
+             class="btn" target="_blank" rel="noopener noreferrer"
+             data-cta="pricing-business">
+            Request a Quote
+          </a>
+        </div>
+
+        <!-- Package 2 -->
+        <div class="pricing-card featured">
+          <h3>Business Website with Payments / eCommerce</h3>
+          <div class="price">Request a Quote</div>
+          <div class="price-note">Includes payment integration and product/order flows.</div>
+          <ul class="pricing-features">
+            <li><i class="fas fa-check"></i> Everything in Business Website</li>
+            <li><i class="fas fa-check"></i> Razorpay payment integration</li>
+            <li><i class="fas fa-check"></i> Product listing and cart/order flow</li>
+            <li><i class="fas fa-check"></i> Payment confirmation & webhooks</li>
+            <li><i class="fas fa-check"></i> Basic admin/order management</li>
+          </ul>
+          <a href="https://wa.me/918004553607?text=I%20want%20a%20quote%20for%20an%20eCommerce%20website%20with%20Razorpay"
+             class="btn btn-bronze" target="_blank" rel="noopener noreferrer"
+             data-cta="pricing-ecommerce">
+            Request a Quote
+          </a>
+        </div>
+
+        <!-- Package 3 -->
+        <div class="pricing-card">
+          <h3>Custom Platform / Subscription System</h3>
+          <div class="price">Request a Quote</div>
+          <div class="price-note">Scoped individually based on complexity and features.</div>
+          <ul class="pricing-features">
+            <li><i class="fas fa-check"></i> Authentication & user dashboards</li>
+            <li><i class="fas fa-check"></i> Subscription / recurring billing setup</li>
+            <li><i class="fas fa-check"></i> Custom functionality tailored to your workflow</li>
+            <li><i class="fas fa-check"></i> Admin controls and data management</li>
+            <li><i class="fas fa-check"></i> Testing and handover</li>
+          </ul>
+          <a href="https://wa.me/918004553607?text=I%20want%20a%20quote%20for%20a%20custom%20platform%20or%20subscription%20system"
+             class="btn" target="_blank" rel="noopener noreferrer"
+             data-cta="pricing-custom">
+            Request a Quote
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <h2>Frequently Asked Questions</h2>
+        <p>Straight answers to common questions before starting a project.</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            How much does a website cost?
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Costs depend on the number of pages, required features, integrations, and content. A simple business website costs less than an eCommerce store with payment integration or a custom subscription platform. Request a quote and I'll give you a clear, fixed price based on your exact requirements.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            How long does development take?
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Timelines vary by project. A standard business website typically takes a few weeks, while eCommerce or custom platform projects take longer. After discussing your requirements, you'll receive a clear timeline before development begins.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Can you integrate Razorpay?
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Yes. I integrate Razorpay for one-time payments, subscriptions, and webhook-based payment confirmation. The complete flow — from initiating a payment to confirming it on your end — is tested before launch.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Can you build login and subscription systems?
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Yes. I build secure authentication (signup, login, password reset) and subscription-based access — including recurring billing, plan management, and protected user dashboards.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Will the website work on mobile?
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Every website I build is responsive and tested across mobile, tablet, and desktop screen sizes. Your website will work smoothly on all common devices.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Who manages hosting and domain registration?
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>You can purchase hosting and domain in your own name, or I can guide you through the process. I recommend owning your hosting and domain so you retain full control. I'll help set everything up and deploy your website.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Can I request changes after launch?
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Yes. After launch, you can request changes or improvements. Minor fixes are typically handled quickly; larger changes can be scoped and quoted separately. Ongoing maintenance plans are also available on request.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Do you provide ongoing maintenance?
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Yes, ongoing maintenance can be arranged on a monthly or per-task basis. This covers updates, bug fixes, small improvements, and technical support. The exact scope is agreed upfront.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            What information is needed to start?
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>To get started, I need a clear idea of your business, your goals for the website, the features you need, any reference websites you like, and your content (text, images, logo). If you don't have content ready, we can discuss options.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECT ENQUIRY FORM ================= -->
+  <section class="section" id="contact" style="background:var(--white);border-top:1px solid var(--border-light);border-bottom:1px solid var(--border-light);">
+    <div class="container">
+      <div class="section-header">
+        <h2>Send a Project Enquiry</h2>
+        <p>Fill in the details below and I'll get back to you with a clear response. Prefer WhatsApp? You can also <a href="https://wa.me/918004553607?text=I%20want%20to%20build%20my%20website" style="color:var(--bronze);font-weight:600;" target="_blank" rel="noopener noreferrer" data-cta="form-whatsapp-inline">message me directly</a>.</p>
+      </div>
+
+      <form class="form-section" id="enquiryForm" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="name">Your Name <span class="required">*</span></label>
+            <input type="text" id="name" name="name" placeholder="Full name" required autocomplete="name">
+          </div>
+
+          <div class="form-group">
+            <label for="contactMethod">Email or Preferred Contact <span class="required">*</span></label>
+            <input type="text" id="contactMethod" name="contactMethod" placeholder="Email or phone number" required autocomplete="email">
+          </div>
+
+          <div class="form-group">
+            <label for="businessName">Business Name <span style="font-weight:400;color:var(--text-muted);">(optional)</span></label>
+            <input type="text" id="businessName" name="businessName" placeholder="Your business or brand" autocomplete="organization">
+          </div>
+
+          <div class="form-group">
+            <label for="projectType">Project Type <span class="required">*</span></label>
+            <select id="projectType" name="projectType" required>
+              <option value="" disabled selected>Select a project type</option>
+              <option value="business-website">Business Website</option>
+              <option value="ecommerce">eCommerce / Online Store</option>
+              <option value="razorpay">Razorpay Payment Integration</option>
+              <option value="subscription">Subscription / Recurring Payments</option>
+              <option value="auth-dashboard">Authentication & Dashboard</option>
+              <option value="custom-web-app">Custom Web Application</option>
+              <option value="landing-page">Landing Page</option>
+              <option value="maintenance">Website Maintenance / Improvements</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="features">Required Features</label>
+            <input type="text" id="features" name="features" placeholder="e.g. payments, login, product listing">
+          </div>
+
+          <div class="form-group">
+            <label for="budget">Approximate Budget Range</label>
+            <select id="budget" name="budget">
+              <option value="" disabled selected>Select a range</option>
+              <option value="under-15k">Under ₹15,000</option>
+              <option value="15k-30k">₹15,000 – ₹30,000</option>
+              <option value="30k-50k">₹30,000 – ₹50,000</option>
+              <option value="50k-plus">₹50,000+</option>
+              <option value="not-sure">Not sure yet</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="timeline">Desired Timeline</label>
+            <select id="timeline" name="timeline">
+              <option value="" disabled selected>Select a timeline</option>
+              <option value="asap">As soon as possible</option>
+              <option value="1-2-weeks">1–2 weeks</option>
+              <option value="1-month">About 1 month</option>
+              <option value="2-3-months">2–3 months</option>
+              <option value="flexible">Flexible</option>
+            </select>
+          </div>
+
+          <div class="form-group full">
+            <label for="description">Project Description <span class="required">*</span></label>
+            <textarea id="description" name="description" placeholder="Tell me about your business and what you want to build..." required></textarea>
+          </div>
+        </div>
+
+        <div class="form-submit">
+          <button type="submit" class="btn" id="submitBtn">
+            <i class="fas fa-paper-plane"></i> Send Enquiry
+          </button>
+          <a href="https://wa.me/918004553607?text=I%20want%20to%20build%20my%20website"
+             class="btn btn-outline" target="_blank" rel="noopener noreferrer"
+             data-cta="form-whatsapp">
+            <i class="fab fa-whatsapp"></i> WhatsApp Instead
+          </a>
+        </div>
+
+        <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+        <p class="hint" style="margin-top:12px;font-size:0.78rem;color:var(--text-muted);">
+          This form is a demonstration. To receive real submissions, connect it to a backend endpoint or a service like Formspree. No data is sent until configured.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= FINAL CTA ================= -->
+  <section class="final-cta">
+    <div class="container">
+      <h2>Have a Project in Mind?</h2>
+      <p>Tell me what you want to build. We can discuss your requirements, practical options and the next steps.</p>
+      <div class="btn-group">
+        <a href="https://wa.me/918004553607?text=I%20want%20to%20build%20my%20website"
+           class="btn" target="_blank" rel="noopener noreferrer"
+           data-cta="final-whatsapp">
+          <i class="fab fa-whatsapp"></i> Discuss Your Project on WhatsApp
+        </a>
+        <a href="#contact" class="btn btn-outline" data-cta="final-enquiry">
+          Send a Project Enquiry <i class="fas fa-arrow-down"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>Rishabh Web Solutions</h4>
+          <p>Custom websites, eCommerce, payment integrations, and subscription platforms — built around your business goals.</p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="#services">Business Websites</a></li>
+            <li><a href="#services">eCommerce</a></li>
+            <li><a href="#services">Razorpay Integration</a></li>
+            <li><a href="#services">Subscriptions</a></li>
+            <li><a href="#services">Custom Web Apps</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Rishabh Web Solutions. All rights reserved.</span>
+        <span>
+          <a href="https://wa.me/918004553607" target="_blank" rel="noopener noreferrer">WhatsApp: +91 8004553607</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    (function() {
+      'use strict';
+
+      // Dynamic year
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // ---- Mobile menu toggle ----
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileNav = document.getElementById('mobileNav');
+
+      mobileMenuBtn.addEventListener('click', function() {
+        const isOpen = mobileNav.classList.toggle('open');
+        this.setAttribute('aria-expanded', isOpen);
+        this.querySelector('i').className = isOpen ? 'fas fa-times' : 'fas fa-bars';
+      });
+
+      // Close mobile nav on link click
+      mobileNav.querySelectorAll('a').forEach(function(link) {
+        link.addEventListener('click', function() {
+          mobileNav.classList.remove('open');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          mobileMenuBtn.querySelector('i').className = 'fas fa-bars';
+        });
+      });
+
+      // ---- FAQ accordion ----
+      document.querySelectorAll('.faq-question').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          const parent = this.parentElement;
+          const isOpen = parent.classList.contains('open');
+
+          // Close all others
+          document.querySelectorAll('.faq-item').forEach(function(item) {
+            item.classList.remove('open');
+            item.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+          });
+
+          if (!isOpen) {
+            parent.classList.add('open');
+            this.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      // ---- Enquiry form (demo) ----
+      const form = document.getElementById('enquiryForm');
+      const formStatus = document.getElementById('formStatus');
+      const submitBtn = document.getElementById('submitBtn');
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // Basic validation
+        const name = document.getElementById('name').value.trim();
+        const contactMethod = document.getElementById('contactMethod').value.trim();
+        const projectType = document.getElementById('projectType').value;
+        const description = document.getElementById('description').value.trim();
+
+        if (!name || !contactMethod || !projectType || !description) {
+          formStatus.className = 'form-status error';
+          formStatus.textContent = 'Please fill in all required fields (Name, Contact, Project Type, Description).';
+          return;
+        }
+
+        // Simulate loading
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+        formStatus.className = 'form-status';
+        formStatus.textContent = '';
+
+        setTimeout(function() {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Enquiry';
+          formStatus.className = 'form-status success';
+          formStatus.textContent = 'Thank you! Your enquiry has been received. I\'ll get back to you shortly. For a faster response, message me on WhatsApp.';
+
+          // Clear form
+          form.reset();
+
+          // Optionally provide WhatsApp link in success
+          formStatus.innerHTML = 'Thank you! Your enquiry has been received. I\'ll get back to you shortly. ' +
+            '<a href="https://wa.me/918004553607?text=I%20just%20submitted%20a%20project%20enquiry" ' +
+            'target="_blank" rel="noopener noreferrer" style="color:var(--bronze);font-weight:600;">' +
+            'Message me on WhatsApp for a faster response →</a>';
+        }, 900);
+      });
+
+      // ---- Analytics event tracking (placeholder) ----
+      // Track clicks on elements with data-cta attribute
+      document.querySelectorAll('[data-cta]').forEach(function(el) {
+        el.addEventListener('click', function() {
+          const label = this.getAttribute('data-cta');
+          // Replace with real GA4 / GTM event tracking
+          if (window.gtag) {
+            gtag('event', 'click', { event_category: 'CTA', event_label: label });
+          }
+          // Console log for demonstration (remove in production)
+          console.log('[Analytics] CTA click:', label);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
